@@ -1,0 +1,65 @@
+{
+  "cases": [
+    {
+      "name": "Ordinary job",
+      "source": "Worked by hand with Hazen-Williams, C 150",
+      "type": { "Flow you need": "30", "Height from pump to outlet": "14", "Length of pipe": "220", "Pipe size, Schedule 40 PVC": "1 1/2 in" },
+      "expect": { "#head": "25.5", "#friction": "11.5" }
+    },
+    {
+      "name": "Long run in 2 in pipe",
+      "source": "Worked by hand with Hazen-Williams, C 150",
+      "type": { "Flow you need": "60 gpm", "Height from pump to outlet": "5 ft", "Length of pipe": "800", "Pipe size, Schedule 40 PVC": "2 in" },
+      "expect": { "#head": "49.6", "#friction": "44.6" }
+    },
+    {
+      "name": "Small pipe, high lift",
+      "source": "Worked by hand with Hazen-Williams, C 150",
+      "type": { "Flow you need": "10", "Height from pump to outlet": "40", "Length of pipe": "100", "Pipe size, Schedule 40 PVC": "1 1/4 in" },
+      "expect": { "#head": "41.4", "#friction": "1.4" }
+    },
+    {
+      "name": "Feet typed in the flow box has no answer",
+      "source": "The flow box only takes GPM",
+      "type": { "Flow you need": "5 ft" },
+      "expect": { "#head": "--", "#friction": "--", "#flowNote": "Put in a number, like 30 GPM." }
+    },
+    {
+      "name": "An empty box has no answer",
+      "source": "A blank isn't a zero",
+      "type": { "Length of pipe": "" },
+      "expect": { "#head": "--", "#friction": "--" }
+    }
+  ],
+  "rules": [
+    {
+      "name": "Twice the pipe is twice the friction",
+      "type": { "Length of pipe": "1,000" },
+      "change": { "Length of pipe": "2,000" },
+      "answer": "#friction",
+      "expect": 2
+    },
+    {
+      "name": "A bigger pipe loses less",
+      "type": { "Pipe size, Schedule 40 PVC": "1 1/4 in" },
+      "change": { "Pipe size, Schedule 40 PVC": "2 in" },
+      "answer": "#friction",
+      "expect": "down"
+    },
+    {
+      "name": "More height takes more head",
+      "type": { "Height from pump to outlet": "10" },
+      "change": { "Height from pump to outlet": "20" },
+      "answer": "#head",
+      "expect": "up"
+    },
+    {
+      "name": "The job name doesn't change the answer",
+      "type": { "Job name for the printout": "" },
+      "change": { "Job name for the printout": "Smith, lot 4" },
+      "answer": "#head",
+      "expect": "same"
+    }
+  ],
+  "save": { "button": "#save", "says": "Saved" }
+}

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="harbor" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Starting look</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Colors and fonts. The names match brands.css. */
+:root {
+  --font-wide: "Michroma", "Segoe UI", sans-serif;
+}
+[data-brand=harbor] {
+  --bg: #05090c;
+  --surface: #0d1a22;
+  --line: #1f3340;
+  --field-line: #567080;
+  --text: #eaf2f4;
+  --muted: #9fb4c0;
+  --lit: #e2f1ff;
+  --point: #4fd1c5;
+  --on-point: #03130f;
+  --warn: #f0b45a;
+  --glow: 0 0 28px rgba(90, 160, 220, .55);
+  --line-glow: drop-shadow(0 0 7px rgba(90, 160, 220, .9));
+  --font-head: "Public Sans", "Segoe UI", sans-serif;
+}
+[data-brand=forge] {
+  --bg: #0a0908;
+  --surface: #181614;
+  --line: #36322e;
+  --field-line: #77706a;
+  --text: #f5f3f1;
+  --muted: #bab3ac;
+  --lit: #f7f2ec;
+  --point: #e0b040;
+  --on-point: #141210;
+  --warn: #ffd08a;
+  --glow: 0 0 28px rgba(200, 192, 180, .55);
+  --line-glow: drop-shadow(0 0 7px rgba(200, 192, 180, .9));
+  --font-head: "Fira Sans", "Segoe UI", sans-serif;
+}
+[data-mode=light] {
+  --bg: #f2f5f7;
+  --surface: #fff;
+  --line: #c1ced5;
+  --field-line: #5d7684;
+  --text: #0d2230;
+  --muted: #4a5e69;
+  --lit: #0d2230;
+  --point: #0f766e;
+  --on-point: #fff;
+  --warn: #8a5200;
+  --glow: none;
+  --line-glow: none;
+}
+[data-brand=forge][data-mode=light] {
+  --bg: #f6f5f3;
+  --line: #c7c2bc;
+  --field-line: #77716b;
+  --text: #141210;
+  --muted: #55504a;
+  --lit: #141210;
+  --point: #7a5c00;
+}
+
+/* Page */
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); font: 400 17px/1.5 var(--font-head); color: var(--text); }
+button, input, select { font: inherit; color: inherit; }
+button:active { opacity: .8; }
+:focus-visible { outline: 2px solid var(--point); outline-offset: 3px; }
+.wrap {
+  max-width: 1440px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 0 64px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 24px;
+  align-content: start;
+}
+h1 { grid-column: 1/5; grid-row: 2; font: 300 38px/1.15 var(--font-head); margin-bottom: 36px; }
+
+/* Header, logo, and the scheme and background switches */
+header {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 56px;
+}
+header .logo { font: 400 18px/36px var(--font-wide); letter-spacing: .08em; color: var(--muted); }
+header .pick:first-of-type { margin-left: auto; }
+.pick { display: flex; gap: 24px; }
+.pick button {
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 8px 0;
+  color: var(--muted);
+  cursor: pointer;
+}
+.pick button[aria-pressed=true] { color: var(--text); border-color: var(--text); }
+
+/* Inputs */
+form { grid-column: 1/5; grid-row: 3; }
+label { display: block; font-size: 16px; }
+.field { padding: 0 0 12px; break-inside: avoid; }
+.job-field { padding: 12px 0 24px; }
+.box { display: flex; align-items: center; border: 1px solid var(--field-line); background: var(--surface); margin-top: 8px; }
+.box input, .box select { flex: 1; min-width: 0; border: 0; background: none; padding: 12px 16px; font-size: 20px; font-variant-numeric: tabular-nums; }
+.box span { padding-right: 16px; color: var(--muted); }
+select option { background: var(--surface); }
+.note { font-size: 15px; color: var(--warn); margin-top: 6px; min-height: 1.5em; }
+
+/* Save button */
+.save { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 40px; }
+.save button {
+  white-space: nowrap;
+  min-width: 210px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 1px solid var(--point);
+  background: var(--point);
+  color: var(--on-point);
+  font-weight: 500;
+  cursor: pointer;
+}
+.save button.done { background: none; color: var(--text); }
+.save .note { margin: 0; min-height: 0; }
+.save .done + .note { color: var(--muted); }
+.save button.pulse { animation: pulse .22s ease-out; }
+@keyframes pulse { 50% { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .save button.pulse { animation: none; } }
+
+/* Answer and chart */
+.out { grid-column: 6/-1; grid-row: 2/span 2; position: relative; }
+.answers { display: flex; gap: 56px; align-items: end; justify-content: space-between; flex-wrap: wrap; margin-bottom: 32px; }
+.answers p { color: var(--muted); }
+.main-answer {
+  font: 400 136px/1 var(--font-wide);
+  letter-spacing: -.03em;
+  color: var(--lit);
+  font-variant-numeric: tabular-nums;
+  text-shadow: var(--glow);
+}
+.side-answer { font: 400 28px/1 var(--font-wide); padding-bottom: 6px; }
+.main-answer small, .side-answer small {
+  font: 400 22px var(--font-head);
+  letter-spacing: 0;
+  color: var(--muted);
+  margin-left: 10px;
+  text-shadow: none;
+}
+svg { width: 100%; display: block; }
+svg text { font: 400 15px var(--font-head); fill: var(--muted); }
+svg .point-label { fill: var(--text); font-size: 17px; }
+svg .curve { fill: none; stroke: var(--lit); stroke-width: 2.5; filter: var(--line-glow); }
+
+/* Phone. The order is heading, answer, chart, then inputs. */
+@media (max-width: 800px) {
+  .wrap { padding: 0 20px; display: flex; flex-direction: column; }
+  header { flex-wrap: wrap; gap: 8px 28px; padding: 16px 0; margin-bottom: 20px; }
+  header .pick:first-of-type { margin-left: 0; }
+  header .logo { margin-right: 60%; }
+  h1 { order: 1; font-size: 28px; margin-bottom: 20px; }
+  .out { display: contents; }
+  .answers {
+    order: 2;
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    background: var(--bg);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    gap: 4px 24px;
+    margin: 0 0 16px;
+    justify-content: start;
+  }
+  #chart { order: 3; margin-bottom: 24px; }
+  form { order: 4; }
+  .main-answer { font-size: 52px; }
+  .side-answer { font-size: 18px; padding: 0 0 4px; }
+  .main-answer small, .side-answer small { font-size: 17px; }
+  svg text { font-size: 26px; }
+  svg .point-label { font-size: 28px; }
+}
+
+/* Paper */
+.sheet { display: none; }
+@page { margin: 15mm; @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 10pt sans-serif; } }
+@media print {
+  body { background: #fff; }
+  .wrap { min-height: 0; }
+  .sheet { display: block; grid-column: 1/-1; order: 0; margin: 0 0 24px; overflow-wrap: anywhere; }
+  header .pick, .job-field, .save { display: none; }
+  h1 { margin-bottom: 12px; }
+  h1 br { display: none; }
+  form { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  .answers { position: static; background: none; }
+  svg { max-height: 250px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="logo">Your logo</span>
+    <div class="pick" role="group" aria-label="Color scheme">
+      <button data-set-brand="harbor" aria-pressed="true">Harbor</button>
+      <button data-set-brand="forge" aria-pressed="false">Forge</button>
+    </div>
+    <div class="pick" role="group" aria-label="Background">
+      <button data-set-mode="dark" aria-pressed="true">Dark</button>
+      <button data-set-mode="light" aria-pressed="false">Light</button>
+    </div>
+  </header>
+
+  <p class="sheet" id="sheet"></p>
+  <h1>Size the pump <br>before you dig.</h1>
+
+  <form>
+    <div class="field">
+      <label for="flow">Flow you need</label>
+      <div class="box"><input id="flow" data-units="gpm" inputmode="decimal" value="30"><span>GPM</span></div>
+      <p class="note" id="flowNote">Example value. Put in yours.</p>
+    </div>
+    <div class="field">
+      <label for="lift">Height from pump to outlet</label>
+      <div class="box"><input id="lift" data-units="ft|feet" inputmode="decimal" value="14"><span>ft</span></div>
+      <p class="note" id="liftNote">Example value. Put in yours.</p>
+    </div>
+    <div class="field">
+      <label for="pipeLength">Length of pipe</label>
+      <div class="box"><input id="pipeLength" data-units="ft|feet" inputmode="decimal" value="220"><span>ft</span></div>
+      <p class="note" id="pipeLengthNote">Example value. Put in yours.</p>
+    </div>
+    <div class="field">
+      <label for="pipeSize">Pipe size, Schedule 40 PVC</label>
+      <div class="box">
+        <!-- Each value is the inside diameter in inches. -->
+        <select id="pipeSize">
+          <option value="1.380">1 1/4 in</option>
+          <option value="1.610" selected>1 1/2 in</option>
+          <option value="2.067">2 in</option>
+        </select>
+      </div>
+    </div>
+    <div class="field job-field">
+      <label for="job">Job name for the printout</label>
+      <div class="box"><input id="job" autocomplete="off"></div>
+    </div>
+    <div class="save">
+      <button type="button" id="save">Save these numbers</button>
+      <p class="note" id="saveNote" role="status"></p>
+    </div>
+  </form>
+
+  <div class="out">
+    <div class="answers" aria-live="polite">
+      <div>
+        <p>The pump has to make</p>
+        <div class="main-answer"><span id="head"></span><small>ft of head</small></div>
+      </div>
+      <div>
+        <p>Lost to pipe friction</p>
+        <div class="side-answer"><span id="friction"></span><small>ft</small></div>
+      </div>
+    </div>
+    <svg id="chart" viewBox="0 0 800 440" role="img" aria-label="Head needed at each flow"></svg>
+  </div>
+</div>
+
+<script>
+// ---------- Math. Nothing in this part touches the screen. ----------
+
+// Hazen-Williams roughness for smooth plastic pipe.
+const PVC_ROUGHNESS = 150;
+
+// Hazen-Williams friction loss for water, in US units.
+function frictionLossFt(flow_gpm, length_ft, insideDiameter_in) {
+  return 10.44 * length_ft * flow_gpm ** 1.852 /
+    (PVC_ROUGHNESS ** 1.852 * insideDiameter_in ** 4.8704);
+}
+
+function headNeededFt(flow_gpm, job) {
+  return job.lift_ft + frictionLossFt(flow_gpm, job.length_ft, job.insideDiameter_in);
+}
+
+// Rounds up to 1, 2, 2.5, or 5 times a power of ten, so the chart marks are easy to read.
+function niceStep(value) {
+  const power = 10 ** Math.floor(Math.log10(value));
+  return [1, 2, 2.5, 5, 10].map(m => m * power).find(step => step >= value);
+}
+
+// ---------- Reading what was typed ----------
+
+const $ = id => document.getElementById(id);
+const page = document.documentElement;
+const numberBoxes = [$('flow'), $('lift'), $('pipeLength')];
+
+// Takes "1,200", "1200", and "30 gpm". Gives NaN when it isn't a number, or when
+// it has the wrong units, so 5 ft typed in the flow box isn't read as 5 GPM.
+function readNumber(box) {
+  const pattern = new RegExp(`^\\s*(\\d*\\.?\\d+)\\s*(${box.dataset.units})?\\s*$`, 'i');
+  const match = box.value.replace(/,/g, '').match(pattern);
+  return match ? Number(match[1]) : NaN;
+}
+
+const isBad = box => Number.isNaN(readNumber(box));
+
+// Someone still typing doesn't get an error until they leave the box.
+function updateNote(box, showAllErrors) {
+  const note = $(box.id + 'Note');
+  if (isBad(box)) {
+    if (showAllErrors || document.activeElement !== box) {
+      const unit = box.nextElementSibling.textContent;
+      note.textContent = `Put in a number, like ${box.defaultValue} ${unit}.`;
+    } else if (note.textContent.startsWith('Example')) {
+      note.textContent = '';
+    }
+  } else if (box.dataset.changed) {
+    note.textContent = '';
+  }
+}
+
+// ---------- Showing the answer ----------
+
+function update(showAllErrors = false) {
+  numberBoxes.forEach(box => updateNote(box, showAllErrors));
+
+  if (numberBoxes.some(isBad)) {
+    $('head').textContent = '--';
+    $('friction').textContent = '--';
+    $('chart').innerHTML = '';
+    return;
+  }
+
+  const flow_gpm = readNumber($('flow'));
+  const job = {
+    lift_ft: readNumber($('lift')),
+    length_ft: readNumber($('pipeLength')),
+    insideDiameter_in: Number($('pipeSize').value),
+  };
+  const head_ft = headNeededFt(flow_gpm, job);
+
+  $('head').textContent = head_ft.toFixed(1);
+  $('friction').textContent = frictionLossFt(flow_gpm, job.length_ft, job.insideDiameter_in).toFixed(1);
+  $('chart').innerHTML = drawChart(flow_gpm, head_ft, job);
+}
+
+// Builds the whole chart as text, so the screen only changes once.
+function drawChart(flow_gpm, head_ft, job) {
+  const left = 52, right = 780, top = 16, bottom = 385;
+  const gridLines = 4, ticks = 40, curvePoints = 80;
+
+  // Leave some room past the answer so the point isn't against the edge.
+  const flowStep = niceStep(Math.max(flow_gpm, 1) * 1.6 / gridLines);
+  const headStep = niceStep(Math.max(head_ft, 1) * 1.35 / gridLines);
+  const maxFlow = flowStep * gridLines;
+  const maxHead = headStep * gridLines;
+  const x = flow => left + (right - left) * flow / maxFlow;
+  const y = head => bottom - (bottom - top) * head / maxHead;
+
+  let drawing = '';
+  for (let i = 0; i <= gridLines; i++) {
+    const last = i === gridLines;
+    const lineY = y(i * headStep);
+    drawing += `<line x1="${left}" x2="${right}" y1="${lineY}" y2="${lineY}" stroke="var(--line)"/>
+      <text x="${left - 10}" y="${lineY + 5}" text-anchor="end">${+(i * headStep).toFixed(1)}</text>
+      <text x="${x(i * flowStep)}" y="${bottom + 24}" text-anchor="${last ? 'end' : 'middle'}">${+(i * flowStep).toFixed(1)}${last ? ' GPM' : ''}</text>`;
+  }
+  for (let i = 0; i <= ticks; i++) {
+    const tickX = x(maxFlow * i / ticks);
+    const tickHeight = i % 10 ? 5 : 10;
+    drawing += `<line x1="${tickX}" x2="${tickX}" y1="${bottom}" y2="${bottom - tickHeight}" stroke="var(--muted)"/>`;
+  }
+
+  let curve = '';
+  for (let i = 0; i <= curvePoints; i++) {
+    const flow = maxFlow * i / curvePoints;
+    const head = headNeededFt(flow, job);
+    if (head > maxHead) break;
+    curve += `${i ? 'L' : 'M'}${x(flow).toFixed(1)} ${y(head).toFixed(1)}`;
+  }
+
+  const pointX = x(flow_gpm), pointY = y(head_ft);
+  return drawing +
+    `<path class="curve" d="${curve}"/>
+    <path d="M${pointX} ${bottom}V${pointY}H${left}" fill="none" stroke="var(--point)" stroke-width="1.5"/>
+    <circle cx="${pointX}" cy="${pointY}" r="7" fill="var(--point)"/>
+    <text class="point-label" x="${pointX + 14}" y="${pointY + 26}">${head_ft.toFixed(1)} ft at ${flow_gpm} GPM</text>`;
+}
+
+// ---------- Saving ----------
+
+const SAVED_JOB = 'pump', SAVED_MODE = 'mode';
+const savedBoxes = [...numberBoxes, $('pipeSize'), $('job')];
+
+const currentJob = () => JSON.stringify(savedBoxes.map(box => [box.value, box.dataset.changed || '']));
+
+// Some browsers block storage. Reading gives null and writing does nothing, and
+// anything that has to be saved reads it back before saying it was.
+function readSaved(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function writeSaved(key, value) {
+  try { localStorage.setItem(key, value); } catch { /* see above */ }
+}
+
+// The button only says Saved when what's stored matches what's on the screen.
+function updateSaveButton(note = '') {
+  const isSaved = readSaved(SAVED_JOB) === currentJob();
+  $('save').textContent = isSaved ? 'Saved' : 'Save these numbers';
+  $('save').classList.toggle('done', isSaved);
+  if (!isSaved) $('save').classList.remove('pulse');
+  $('saveNote').textContent = note;
+  return isSaved;
+}
+
+function saveJob() {
+  if (numberBoxes.some(isBad)) {
+    updateSaveButton('Fix the number above first, then save.');
+    return;
+  }
+  writeSaved(SAVED_JOB, currentJob());
+  if (!updateSaveButton()) {
+    updateSaveButton("This didn't save. The browser is blocking it, so print the page to keep your numbers.");
+    return;
+  }
+  $('save').classList.remove('pulse');
+  void $('save').offsetWidth; // makes the browser notice, so the pulse plays again
+  $('save').classList.add('pulse');
+  $('saveNote').textContent = 'These will be here next time you open this in the same browser.';
+}
+
+// Gives back a message if there was something saved and it couldn't be used.
+function openSavedJob() {
+  const saved = readSaved(SAVED_JOB);
+  if (!saved) return '';
+  try {
+    const values = JSON.parse(saved).map(([value, changed]) => ({ value, changed }));
+    values.forEach(({ value, changed }, i) => {
+      savedBoxes[i].value = value;
+      if (changed) savedBoxes[i].dataset.changed = changed;
+    });
+    return '';
+  } catch {
+    return "Your saved numbers couldn't be read, so check each one before using the answer.";
+  }
+}
+
+// ---------- Color scheme, background, and printing ----------
+
+function markPicked(button) {
+  button.parentNode.querySelectorAll('button').forEach(other =>
+    other.setAttribute('aria-pressed', other === button));
+}
+
+document.querySelectorAll('[data-set-brand]').forEach(button => button.onclick = () => {
+  page.dataset.brand = button.dataset.setBrand;
+  markPicked(button);
+});
+
+document.querySelectorAll('[data-set-mode]').forEach(button => button.onclick = () => {
+  page.dataset.mode = button.dataset.setMode;
+  writeSaved(SAVED_MODE, button.dataset.setMode);
+  markPicked(button);
+});
+
+let modeBeforePrint;
+addEventListener('beforeprint', () => {
+  const jobName = $('job').value.trim();
+  const today = new Date().toLocaleDateString('en-US', { dateStyle: 'long' });
+  $('sheet').textContent = `${jobName ? `Job name ${jobName}. ` : ''}Printed ${today}.`;
+  modeBeforePrint = page.dataset.mode;
+  page.dataset.mode = 'light';
+  update(true);
+});
+addEventListener('afterprint', () => {
+  page.dataset.mode = modeBeforePrint;
+  update();
+});
+
+// ---------- Start ----------
+
+numberBoxes.forEach(box => {
+  box.oninput = () => {
+    box.dataset.changed = 1;
+    update();
+    updateSaveButton();
+  };
+  box.onblur = () => update(true);
+});
+$('pipeSize').onchange = () => { update(); updateSaveButton(); };
+$('job').oninput = () => updateSaveButton();
+$('save').onclick = saveJob;
+document.querySelector('form').onsubmit = () => false;
+
+const openingNote = openSavedJob();
+const savedMode = readSaved(SAVED_MODE);
+if (savedMode === 'light' || savedMode === 'dark') {
+  document.querySelector(`[data-set-mode=${savedMode}]`).click();
+}
+update();
+updateSaveButton(openingNote);
+</script>
+</body>
+</html>

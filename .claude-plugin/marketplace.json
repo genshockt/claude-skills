@@ -1,0 +1,14 @@
+{
+  "name": "claude-skills",
+  "description": "General skills for planning, building, and checking tools, apps, and documents.",
+  "owner": {
+    "name": "genshockt"
+  },
+  "plugins": [
+    {
+      "name": "general-skills",
+      "source": "./plugins/general-skills",
+      "description": "Skills for planning tools, designing their screens, writing clean code, launching apps safely, and auditing or proofing documents."
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+/* Sample color schemes. Copy both blocks for the one you pick into the project and use the names, not raw colors.
+   Light is the plain block. Dark is the one with data-mode, and it only changes what's different.
+   For a real brand, make a pair like these from its logo and website.
+   Fonts are in the fonts folder next to this file. */
+
+/* Harbor. Cool slate with a teal accent. */
+:root[data-brand="harbor"] {
+  --panel: #0d2230;        /* dark results panel */
+  --panel-line: #253f4d;
+  --panel-text: #eaf2f4;
+  --panel-muted: #a2b6c0;
+  --panel-accent: #4fd1c5;
+  --bg: #f2f5f7;
+  --surface: #ffffff;
+  --line: #c1ced5;
+  --text: #0d2230;
+  --muted: #4a5e69;
+  --accent: #0f766e;
+  --accent-press: #0b5d57;
+  --on-accent: #ffffff;
+  --accent-text: #0b5d57;  /* accent color when used for text */
+  --ok: #1a7f37;
+  --warn: #8a5200;
+  --bad: #c62828;
+  --font-head: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --lit: #0d2230;         /* the main answer and live line */
+  --point: #0f766e;       /* the one accent. It marks a spot and doesn't mean good */
+  --on-point: #ffffff;
+  --glow: none;
+  --line-glow: none;
+  --field-line: #5d7684;  /* border of anything people fill in */
+  --font-wide: "Michroma", "Segoe UI", sans-serif; --font-code: "Fira Mono", Consolas, monospace;
+}
+
+:root[data-brand="harbor"][data-mode="dark"] {
+  --bg: #05090c;
+  --surface: #0d1a22;
+  --line: #1f3340;
+  --text: #eaf2f4;
+  --muted: #9fb4c0;
+  --accent: #4fd1c5;
+  --accent-press: #7fe0d7;
+  --on-accent: #03130f;
+  --accent-text: #7fe0d7;
+  --ok: #5cc98b;
+  --warn: #f0b45a;
+  --bad: #ff8a80;
+  --lit: #e2f1ff;
+  --point: #4fd1c5;
+  --on-point: #03130f;
+  --glow: 0 0 28px rgba(90, 160, 220, 0.55);
+  --line-glow: drop-shadow(0 0 7px rgba(90, 160, 220, 0.9));
+  --field-line: #567080;
+}
+
+/* Forge. Warm graphite with a gold accent. */
+:root[data-brand="forge"] {
+  --panel: #141210;
+  --panel-line: #38332e;
+  --panel-text: #f5f3f1;
+  --panel-muted: #bab3ac;
+  --panel-accent: #e0b040;
+  --bg: #f6f5f3;
+  --surface: #ffffff;
+  --line: #c7c2bc;
+  --text: #141210;
+  --muted: #55504a;
+  --accent: #e0b040;
+  --accent-press: #c99a2e;
+  --on-accent: #141210;    /* white on this gold is too hard to read */
+  --accent-text: #7a5c00;
+  --ok: #0a7a4b;
+  --warn: #a35a00;
+  --bad: #c4161c;
+  --font-head: "Fira Sans", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Fira Sans", "Segoe UI", system-ui, sans-serif;
+  --lit: #141210;         /* the main answer and live line */
+  --point: #7a5c00;       /* the one accent. It marks a spot and doesn't mean good */
+  --on-point: #ffffff;
+  --glow: none;
+  --line-glow: none;
+  --field-line: #77716b;  /* border of anything people fill in */
+  --font-wide: "Michroma", "Segoe UI", sans-serif; --font-code: "Fira Mono", Consolas, monospace;
+}
+
+:root[data-brand="forge"][data-mode="dark"] {
+  --bg: #0a0908;
+  --surface: #181614;
+  --line: #36322e;
+  --text: #f5f3f1;
+  --muted: #bab3ac;
+  --accent: #e0b040;
+  --accent-press: #f0c860;
+  --on-accent: #141210;
+  --accent-text: #e0b040;
+  --ok: #5cc98b;
+  --warn: #ffd08a;
+  --bad: #ff8a80;
+  --lit: #f7f2ec;
+  --point: #e0b040;
+  --on-point: #141210;
+  --glow: 0 0 28px rgba(200, 192, 180, 0.55);
+  --line-glow: drop-shadow(0 0 7px rgba(200, 192, 180, 0.9));
+  --field-line: #77706a;
+}
